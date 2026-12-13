@@ -1,7 +1,7 @@
 // Market Pulse news cards: node news.js <outdir> ; edit `cards` below
 const { chromium } = require('playwright');
 const out = process.argv[2] || '.';
-const cards = [
+const cards = process.argv[3] ? require(require('path').resolve(process.argv[3])) : [
  {n:'06-pulse-bnef', eyebrow:'Market pulse · Global', stat:'<$30', unit:'per tonne', h:'Carbon credit prices could stay <em>below $30</em> until 2040.', list:['BloombergNEF base case: $29.38/t in 2040','Removals-only market: up to $174/t by 2037','Issuance up 8%, retirements down 10%+ (2024–25)'], src:'Source: BloombergNEF via CarbonCredits.com, 2 Dec 2026'},
  {n:'07-pulse-ccts', eyebrow:'Market pulse · India', stat:'~295', unit:'of ~750 plants', h:'have FY26 targets under India’s <em>carbon market.</em>', list:['Refineries and textiles pushed to FY27','Steel rules still pending; fertiliser not yet notified','Trading for most sectors expected by end-2027'], src:'Source: Business Standard, 4 Nov 2026'},
 ];

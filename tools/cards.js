@@ -1,5 +1,6 @@
 const { chromium } = require('playwright');
-const cards = [
+const out = process.argv[2] || 'posts';
+const cards = process.argv[3] ? require(require('path').resolve(process.argv[3])) : [
  {n:'01-black-box', eyebrow:'Why Tavryn', h:'Carbon markets shouldn’t feel like a <em>black box.</em>', b:'Project data lives in PDFs, inboxes and intermediaries. We’re building one network where developers and buyers see the same clear picture.'},
  {n:'02-quality', eyebrow:'Carbon 101', h:'What makes a credit <em>good?</em>', list:['Additionality — would it have happened anyway?','Permanence — how long is the carbon kept out?','Leakage — did emissions just move elsewhere?','Verification — who checked, and how?']},
  {n:'03-lifecycle', eyebrow:'Carbon 101', h:'Every credit has a <em>life story.</em>', steps:['Project','Issuance','Transfer','Retirement'], b:'A credit should only be counted once. Seeing its full lifecycle is how you know.'},
@@ -12,5 +13,5 @@ const css=`<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;5
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1350}});
 for(const c of cards){let body='';if(c.list)body+='<ul>'+c.list.map(l=>{const [a,...r]=l.split(' — ');return `<li>${r.length?`<b>${a}</b> — ${r.join(' — ')}`:l}</li>`}).join('')+'</ul>';if(c.steps)body+='<div class="steps">'+c.steps.map(s=>`<div class="st">${s}</div>`).join('')+'</div>';if(c.b)body+=`<p>${c.b}</p>`;
 await pg.setContent(`<html><head>${css}</head><body>${rings()}<div class="g" style="width:600px;height:500px;background:rgba(255,122,69,.13);left:560px;top:900px"></div><div class="g" style="width:500px;height:400px;background:rgba(184,228,108,.12);left:640px;top:760px"></div><div class="wrap">${mark}<div class="eb">${c.eyebrow}</div><h1>${c.h}</h1>${body}<div class="ft"><span>TAVRYN</span><span>TAVRYN.IN</span></div></div></body></html>`);
-await pg.waitForLoadState('networkidle');await pg.evaluate(()=>document.fonts.ready);await pg.screenshot({path:`posts/${c.n}.png`});}
+await pg.waitForLoadState('networkidle');await pg.evaluate(()=>document.fonts.ready);await pg.screenshot({path:`${out}/${c.n}.jpg`,type:'jpeg',quality:92});}
 await b.close();})();
